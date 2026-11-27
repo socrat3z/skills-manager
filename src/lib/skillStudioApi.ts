@@ -8,11 +8,11 @@ export interface SkillFileInfo {
   size: number;
 }
 
-export const listSkillFiles = (skillId: string) =>
-  invoke<SkillFileInfo[]>("list_skill_files", { skillId });
+export const studioListSkillFiles = (skillId: string) =>
+  invoke<SkillFileInfo[]>("studio_list_skill_files", { skillId });
 
-export const readSkillFile = (skillId: string, relativePath: string) =>
-  invoke<string>("read_skill_file", { skillId, relativePath });
+export const studioReadSkillFile = (skillId: string, relativePath: string) =>
+  invoke<string>("studio_read_skill_file", { skillId, relativePath });
 
 export const saveSkillFile = (skillId: string, relativePath: string, content: string) =>
   invoke<void>("save_skill_file", { skillId, relativePath, content });

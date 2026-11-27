@@ -1,6 +1,8 @@
 import { useState, useMemo, useDeferredValue } from "react";
 import { Columns2, Rows3 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { cn } from "../utils";
+import { diffExceedsBudget } from "../lib/diffBudget";
 
 interface DocumentDiffViewerProps {
   original: string;
@@ -549,15 +551,28 @@ export function DocumentDiffViewer({
   className,
   defaultMode = "split",
 }: DocumentDiffViewerProps) {
+  const { t } = useTranslation();
   const [viewMode, setViewMode] = useState<"split" | "unified">(defaultMode);
+  const tooLarge = useMemo(() => diffExceedsBudget(original, updated), [original, updated]);
 
   const deferredOriginal = useDeferredValue(original);
   const deferredUpdated = useDeferredValue(updated);
 
   const { additions, deletions, modifications, hunks } = useMemo(
-    () => computeDiff(deferredOriginal, deferredUpdated),
-    [deferredOriginal, deferredUpdated]
+    () =>
+      tooLarge
+        ? { additions: 0, deletions: 0, modifications: 0, hunks: [] }
+        : computeDiff(deferredOriginal, deferredUpdated),
+    [tooLarge, deferredOriginal, deferredUpdated]
   );
+
+  if (tooLarge) {
+    return (
+      <div className={cn("px-4 py-4 text-[12px] text-muted", className)}>
+        {t("common.diffTooLarge")}
+      </div>
+    );
+  }
 
   if (hunks.length === 0) {
     return (

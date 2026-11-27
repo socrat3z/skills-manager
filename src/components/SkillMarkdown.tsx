@@ -15,12 +15,46 @@ import {
 } from "lucide-react";
 import { cn } from "../utils";
 import { parseSkillFrontmatter } from "../lib/skillDirectives";
+import { relativeLinkPath } from "../lib/relativeLink";
 
 interface SkillMarkdownProps {
   content: string;
   className?: string;
   showFrontmatterCard?: boolean;
   onEditDirectives?: () => void;
+  /**
+   * Called instead of following a relative link (no scheme, not starting
+   * with `#` or `/`), with `./`, `?query` and `#fragment` removed. Without
+   * it every link behaves as a plain anchor.
+   */
+  onRelativeLink?: (path: string) => void;
+}
+
+// remark-gfm's autolink step compiles a regex with lookbehind on every render.
+// WebKit before Safari 16.4 (e.g. an un-updated macOS Monterey) rejects that
+// with a SyntaxError, which unmounts the whole app and leaves a blank window —
+// the symptom reported in #613. Such engines get plain Markdown instead: no
+// tables, task lists or strikethrough, but the skill is readable.
+const SUPPORTS_LOOKBEHIND = (() => {
+  try {
+    new RegExp("(?<=a)b");
+    return true;
+  } catch {
+    return false;
+  }
+})();
+const REMARK_PLUGINS = SUPPORTS_LOOKBEHIND ? [remarkGfm, remarkBreaks] : [remarkBreaks];
+
+function stripMarkdownFrontmatter(content: string) {
+  const opening = /^---\r?\n/.exec(content);
+  if (!opening) return content;
+
+  const rest = content.slice(opening[0].length);
+  // Match a complete line, including an empty block or a delimiter at EOF.
+  const closing = /(?:^|\n)---(?:\r?\n|$)/.exec(rest);
+  if (!closing) return content;
+
+  return rest.slice(closing.index + closing[0].length).trimStart();
 }
 
 // Context to distinguish inline code from code inside a <pre> block
@@ -254,6 +288,8 @@ function renderDirectiveValue(key: string, value: unknown) {
 export function SkillMarkdown({
   content,
   className,
+  showFrontmatterCard = false,
+  onRelativeLink,
 }: SkillMarkdownProps) {
   const deferredContent = useDeferredValue(content);
 
@@ -265,11 +301,24 @@ export function SkillMarkdown({
     rawYaml,
     body,
   } = useMemo(() => {
-    return parseSkillFrontmatter(deferredContent);
-  }, [deferredContent]);
+    return showFrontmatterCard
+      ? parseSkillFrontmatter(deferredContent)
+      : {
+          hasFrontmatter: false,
+          isValidFrontmatter: false,
+          frontmatterError: undefined,
+          frontmatter: {},
+          rawYaml: "",
+          body: "",
+        };
+  }, [deferredContent, showFrontmatterCard]);
 
   // Strip frontmatter from preview so it doesn't render raw --- delimiters as horizontal rules
-  const markdownToRender = hasFrontmatter ? body : deferredContent;
+  const markdownToRender = showFrontmatterCard
+    ? hasFrontmatter
+      ? body
+      : deferredContent
+    : stripMarkdownFrontmatter(deferredContent);
 
   return (
     <article
@@ -355,7 +404,7 @@ export function SkillMarkdown({
 
       {/* Main Markdown Content */}
       <ReactMarkdown
-        remarkPlugins={[remarkGfm, remarkBreaks]}
+        remarkPlugins={REMARK_PLUGINS}
         components={{
           h1: ({ className, ...props }) => (
             <h1
@@ -438,6 +487,7 @@ export function SkillMarkdown({
           a: ({ className, href, ...props }) => {
             const dangerous = /^(javascript|vbscript|data):/i;
             const safeHref = href && !dangerous.test(href.trim()) ? href : undefined;
+            const relativePath = onRelativeLink ? relativeLinkPath(safeHref) : null;
             return (
               <a
                 className={cn(
@@ -448,6 +498,14 @@ export function SkillMarkdown({
                 target="_blank"
                 rel="noreferrer"
                 {...props}
+                {...(relativePath !== null && onRelativeLink
+                  ? {
+                      onClick: (e: React.MouseEvent<HTMLAnchorElement>) => {
+                        e.preventDefault();
+                        onRelativeLink(relativePath);
+                      },
+                    }
+                  : {})}
               />
             );
           },

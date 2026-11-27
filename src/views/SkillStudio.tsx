@@ -128,7 +128,7 @@ export function SkillStudio() {
     if (!selectedSkillId) return;
     setLoadingFiles(true);
     try {
-      const fileList = await api.listSkillFiles(selectedSkillId);
+      const fileList = await api.studioListSkillFiles(selectedSkillId);
       setFiles(fileList);
     } catch (e: unknown) {
       toast.error("Failed to load skill files: " + (e instanceof Error ? e.message : String(e)));
@@ -149,7 +149,7 @@ export function SkillStudio() {
     if (!selectedSkillId || !activeFile) return;
     setLoadingContent(true);
     try {
-      const text = await api.readSkillFile(selectedSkillId, activeFile);
+      const text = await api.studioReadSkillFile(selectedSkillId, activeFile);
       setFileContent(text);
       setSavedContent(text);
     } catch (e: unknown) {

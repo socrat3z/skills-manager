@@ -484,7 +484,7 @@ export function SkillCodeEditor({
                   <span>updating preview...</span>
                 </div>
               )}
-              <SkillMarkdown content={debouncedPreviewText} />
+              <SkillMarkdown content={debouncedPreviewText} showFrontmatterCard />
             </div>
           </div>
         )}

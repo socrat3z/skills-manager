@@ -56,6 +56,10 @@ pub struct CustomToolDef {
     pub project_relative_skills_dir: Option<String>,
     #[serde(default)]
     pub category: ToolCategory,
+    /// Key into the bundled agent icon set (see `src/lib/agentIcons.ts`),
+    /// e.g. "cursor". `None` falls back to the generic globe icon.
+    #[serde(default)]
+    pub icon: Option<String>,
 }
 
 impl ToolAdapter {
@@ -238,16 +242,22 @@ pub fn default_tool_adapters() -> Vec<ToolAdapter> {
             project_relative_skills_dir: Some(".opencode/skills".into()),
         },
         ToolAdapter {
+            // Antigravity (App / CLI / IDE) reads user-level skills from
+            // `~/.gemini/config/skills/` and workspace skills from
+            // `<workspace>/.agents/skills/`. `~/.gemini/antigravity/` is only
+            // the runtime appDataDir (brain/, scratch/, builtin/); the global
+            // skills there are legacy and no longer deployed to.
+            // See https://antigravity.google/docs/skills
             key: "antigravity".into(),
             display_name: "Antigravity".into(),
-            relative_skills_dir: ".gemini/antigravity/skills".into(),
+            relative_skills_dir: ".gemini/config/skills".into(),
             relative_detect_dir: ".gemini/antigravity".into(),
             additional_scan_dirs: vec![],
             override_skills_dir: None,
             category: ToolCategory::Coding,
             is_custom: false,
             recursive_scan: false,
-            project_relative_skills_dir: None,
+            project_relative_skills_dir: Some(".agents/skills".into()),
         },
         ToolAdapter {
             key: "amp".into(),
@@ -698,7 +708,9 @@ pub fn default_tool_adapters() -> Vec<ToolAdapter> {
             category: ToolCategory::Coding,
             is_custom: false,
             recursive_scan: false,
-            project_relative_skills_dir: None,
+            // https://docs.trae.cn/solo_skills: project skills are read from
+            // `.trae/skills`; only the global directory is `~/.trae-cn/skills`.
+            project_relative_skills_dir: Some(".trae/skills".into()),
         },
         ToolAdapter {
             key: "zencoder".into(),
@@ -1095,7 +1107,28 @@ mod tests {
             .find(|adapter| adapter.key == "antigravity")
             .expect("antigravity adapter should exist");
 
-        assert_eq!(adapter.relative_skills_dir, ".gemini/antigravity/skills");
+        // https://antigravity.google/docs/skills: global skills live in
+        // `~/.gemini/config/skills`, workspace skills in `.agents/skills`.
+        assert_eq!(adapter.relative_skills_dir, ".gemini/config/skills");
+        assert_eq!(adapter.project_relative_skills_dir(), ".agents/skills");
+        // Detection still keys off the appDataDir Antigravity creates.
+        assert_eq!(adapter.relative_detect_dir, ".gemini/antigravity");
+    }
+
+    #[test]
+    fn trae_cn_uses_expected_default_paths() {
+        let adapter = default_tool_adapters()
+            .into_iter()
+            .find(|adapter| adapter.key == "trae_cn")
+            .expect("trae_cn adapter should exist");
+
+        assert_eq!(adapter.relative_skills_dir, ".trae-cn/skills");
+        assert_eq!(adapter.relative_detect_dir, ".trae-cn");
+        assert_eq!(
+            adapter.project_relative_skills_dir.as_deref(),
+            Some(".trae/skills")
+        );
+        assert_eq!(adapter.project_relative_skills_dir(), ".trae/skills");
     }
 
     #[test]
@@ -1186,6 +1219,7 @@ mod tests {
                 skills_dir: tmp.path().join("legacy-skills").to_string_lossy().into_owned(),
                 project_relative_skills_dir: Some(".legacy/skills".to_string()),
                 category: ToolCategory::Lobster,
+                icon: None,
             },
             CustomToolDef {
                 key: "custom_agent".to_string(),
@@ -1193,6 +1227,7 @@ mod tests {
                 skills_dir: custom_skills.to_string_lossy().into_owned(),
                 project_relative_skills_dir: Some(custom_project_path.to_string()),
                 category: ToolCategory::Lobster,
+                icon: None,
             },
         ];
         store

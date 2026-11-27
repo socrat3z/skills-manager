@@ -173,7 +173,7 @@ fn remove_path_if_exists(path: &Path) -> Result<(), AppError> {
 }
 
 #[tauri::command]
-pub async fn list_skill_files(
+pub async fn studio_list_skill_files(
     skill_id: String,
     store: State<'_, Arc<SkillStore>>,
 ) -> Result<Vec<SkillFileInfo>, AppError> {
@@ -253,7 +253,7 @@ pub async fn list_skill_files(
 }
 
 #[tauri::command]
-pub async fn read_skill_file(
+pub async fn studio_read_skill_file(
     skill_id: String,
     relative_path: String,
     store: State<'_, Arc<SkillStore>>,
