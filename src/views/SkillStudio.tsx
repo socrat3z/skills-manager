@@ -326,11 +326,10 @@ export function SkillStudio() {
 
           <button
             onClick={() => setShowAiAssistant(!showAiAssistant)}
-            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 border shadow-sm ${
-              showAiAssistant
+            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 border shadow-sm ${showAiAssistant
                 ? "bg-amber-500 text-white border-amber-500"
                 : "bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 border-amber-500/20"
-            }`}
+              }`}
           >
             <Sparkles className="w-4 h-4" /> AI Assistant
           </button>
@@ -416,8 +415,8 @@ export function SkillStudio() {
                     issue.type === "error"
                       ? "bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200 border-rose-200 dark:border-rose-800/80"
                       : issue.type === "warning"
-                      ? "bg-amber-50 dark:bg-amber-950/50 text-amber-950 dark:text-amber-200 border-amber-200 dark:border-amber-700/60"
-                      : "bg-blue-50 dark:bg-blue-950/50 text-blue-900 dark:text-blue-200 border-blue-200 dark:border-blue-800/80"
+                        ? "bg-amber-50 dark:bg-amber-950/50 text-amber-950 dark:text-amber-200 border-amber-200 dark:border-amber-700/60"
+                        : "bg-blue-50 dark:bg-blue-950/50 text-blue-900 dark:text-blue-200 border-blue-200 dark:border-blue-800/80"
                   )}
                   title={issue.message}
                 >
@@ -604,8 +603,8 @@ export function SkillStudio() {
                       isError
                         ? "bg-rose-500/5 dark:bg-rose-950/20 border-rose-500/20 hover:border-rose-500/40"
                         : isWarning
-                        ? "bg-amber-500/5 dark:bg-amber-950/20 border-amber-500/20 hover:border-amber-500/40"
-                        : "bg-blue-500/5 dark:bg-blue-950/20 border-blue-500/20 hover:border-blue-500/40"
+                          ? "bg-amber-500/5 dark:bg-amber-950/20 border-amber-500/20 hover:border-amber-500/40"
+                          : "bg-blue-500/5 dark:bg-blue-950/20 border-blue-500/20 hover:border-blue-500/40"
                     )}
                   >
                     {/* Severity Icon Box */}
@@ -615,8 +614,8 @@ export function SkillStudio() {
                         isError
                           ? "bg-rose-500/15 text-rose-600 dark:text-rose-400"
                           : isWarning
-                          ? "bg-amber-500/15 text-amber-600 dark:text-amber-400"
-                          : "bg-blue-500/15 text-blue-600 dark:text-blue-400"
+                            ? "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                            : "bg-blue-500/15 text-blue-600 dark:text-blue-400"
                       )}
                     >
                       {isError ? (
@@ -637,8 +636,8 @@ export function SkillStudio() {
                             isError
                               ? "bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200 border-rose-300 dark:border-rose-700"
                               : isWarning
-                              ? "bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 border-amber-300 dark:border-amber-700"
-                              : "bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 border-blue-300 dark:border-blue-700"
+                                ? "bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 border-amber-300 dark:border-amber-700"
+                                : "bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 border-blue-300 dark:border-blue-700"
                           )}
                         >
                           {issue.type}

@@ -559,10 +559,10 @@ export function DocumentDiffViewer({
   const deferredUpdated = useDeferredValue(updated);
 
   const { additions, deletions, modifications, hunks } = useMemo(
-    () =>
-      tooLarge
-        ? { additions: 0, deletions: 0, modifications: 0, hunks: [] }
-        : computeDiff(deferredOriginal, deferredUpdated),
+      () =>
+  tooLarge
+    ? { additions: 0, deletions: 0, modifications: 0, hunks: [] }
+    : computeDiff(deferredOriginal, deferredUpdated),
     [tooLarge, deferredOriginal, deferredUpdated]
   );
 
@@ -732,15 +732,15 @@ export function DocumentDiffViewer({
                     const rowClass = isRemoved
                       ? "text-rose-900 dark:text-rose-100 bg-rose-500/10 dark:bg-rose-950/25 border-l-2 border-rose-500"
                       : isAdded
-                      ? "text-emerald-900 dark:text-emerald-100 bg-emerald-500/10 dark:bg-emerald-950/25 border-l-2 border-emerald-500"
-                      : "text-secondary bg-surface/30";
+                        ? "text-emerald-900 dark:text-emerald-100 bg-emerald-500/10 dark:bg-emerald-950/25 border-l-2 border-emerald-500"
+                        : "text-secondary bg-surface/30";
 
                     const marker = isRemoved ? "-" : isAdded ? "+" : " ";
                     const markerColor = isRemoved
                       ? "text-rose-600 dark:text-rose-400 font-bold"
                       : isAdded
-                      ? "text-emerald-600 dark:text-emerald-400 font-bold"
-                      : "text-muted/40";
+                        ? "text-emerald-600 dark:text-emerald-400 font-bold"
+                        : "text-muted/40";
 
                     return (
                       <tr

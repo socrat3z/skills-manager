@@ -344,65 +344,65 @@ export function SkillCodeEditor({
             </div>
           )}
 
-            <div className="flex items-center bg-bg-secondary p-0.5 rounded-lg border border-border">
-              <button
-                onClick={() => setViewMode("edit")}
-                className={cn(
-                  "px-2 py-0.5 text-xs rounded-md transition flex items-center gap-1",
-                  viewMode === "edit"
-                    ? "bg-surface text-primary shadow-xs font-medium"
-                    : "text-muted hover:text-primary"
-                )}
-                title="Edit Code"
-              >
-                <Edit3 className="w-3 h-3" /> Edit
-              </button>
-
-              {isMarkdown && (
-                <>
-                  <button
-                    onClick={() => setViewMode("split")}
-                    className={cn(
-                      "px-2 py-0.5 text-xs rounded-md transition flex items-center gap-1",
-                      viewMode === "split"
-                        ? "bg-surface text-primary shadow-xs font-medium"
-                        : "text-muted hover:text-primary"
-                    )}
-                    title="Split Edit & Preview"
-                  >
-                    <Columns className="w-3 h-3" /> Split
-                  </button>
-                  <button
-                    onClick={() => setViewMode("preview")}
-                    className={cn(
-                      "px-2 py-0.5 text-xs rounded-md transition flex items-center gap-1",
-                      viewMode === "preview"
-                        ? "bg-surface text-primary shadow-xs font-medium"
-                        : "text-muted hover:text-primary"
-                    )}
-                    title="Rendered Markdown Preview"
-                  >
-                    <Eye className="w-3 h-3" /> Preview
-                  </button>
-                </>
+          <div className="flex items-center bg-bg-secondary p-0.5 rounded-lg border border-border">
+            <button
+              onClick={() => setViewMode("edit")}
+              className={cn(
+                "px-2 py-0.5 text-xs rounded-md transition flex items-center gap-1",
+                viewMode === "edit"
+                  ? "bg-surface text-primary shadow-xs font-medium"
+                  : "text-muted hover:text-primary"
               )}
+              title="Edit Code"
+            >
+              <Edit3 className="w-3 h-3" /> Edit
+            </button>
 
-              <button
-                onClick={() => setViewMode("diff")}
-                className={cn(
-                  "px-2 py-0.5 text-xs rounded-md transition flex items-center gap-1",
-                  viewMode === "diff"
-                    ? "bg-surface text-primary shadow-xs font-medium"
-                    : "text-muted hover:text-primary"
-                )}
-                title="Diff Preview (Buffer vs Disk)"
-              >
-                <GitCompare className="w-3 h-3 text-accent" /> Diff
-                {isDirty && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" title="Unsaved changes" />
-                )}
-              </button>
-            </div>
+            {isMarkdown && (
+              <>
+                <button
+                  onClick={() => setViewMode("split")}
+                  className={cn(
+                    "px-2 py-0.5 text-xs rounded-md transition flex items-center gap-1",
+                    viewMode === "split"
+                      ? "bg-surface text-primary shadow-xs font-medium"
+                      : "text-muted hover:text-primary"
+                  )}
+                  title="Split Edit & Preview"
+                >
+                  <Columns className="w-3 h-3" /> Split
+                </button>
+                <button
+                  onClick={() => setViewMode("preview")}
+                  className={cn(
+                    "px-2 py-0.5 text-xs rounded-md transition flex items-center gap-1",
+                    viewMode === "preview"
+                      ? "bg-surface text-primary shadow-xs font-medium"
+                      : "text-muted hover:text-primary"
+                  )}
+                  title="Rendered Markdown Preview"
+                >
+                  <Eye className="w-3 h-3" /> Preview
+                </button>
+              </>
+            )}
+
+            <button
+              onClick={() => setViewMode("diff")}
+              className={cn(
+                "px-2 py-0.5 text-xs rounded-md transition flex items-center gap-1",
+                viewMode === "diff"
+                  ? "bg-surface text-primary shadow-xs font-medium"
+                  : "text-muted hover:text-primary"
+              )}
+              title="Diff Preview (Buffer vs Disk)"
+            >
+              <GitCompare className="w-3 h-3 text-accent" /> Diff
+              {isDirty && (
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" title="Unsaved changes" />
+              )}
+            </button>
+          </div>
 
           {onAutoFix && (
             <button
